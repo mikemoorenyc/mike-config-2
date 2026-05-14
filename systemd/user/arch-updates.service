@@ -1,0 +1,6 @@
+[Unit]
+Description=Check Arch updates
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash /home/admin/.config/my-quickshell/scripts/arch-check-updates.sh

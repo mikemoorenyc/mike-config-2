@@ -1,0 +1,10 @@
+[Unit]
+Description=Get weather every 60min
+
+[Timer]
+OnBootSec=5m
+OnUnitActiveSec=35m
+AccuracySec=1m
+
+[Install]
+WantedBy=timers.target

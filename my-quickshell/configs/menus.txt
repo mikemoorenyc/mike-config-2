@@ -1,0 +1,21 @@
+title:Settings
+slug:settings
+Wallpaper, qs -c /home/admin/.config/my-quickshell ipc call launcherEnv setMenu wallpaper--settings,image
+About, exec setsid uwsm-app -- alacritty --title 'System Information' --class org.mike.tui.fftui -e bash -c 'fastfetch; exec bash',information
+
+title:Capture
+slug:capture
+Screenshot, mike-screenshot, camera
+Screen record, mike-screenrecord,video
+
+title: System state
+slug:state
+Shutdown,systemctl poweroff,power
+Reboot, systemctl reboot, restart
+
+title:Main Menu
+slug:mainmenu
+Apps, qs -c /home/admin/.config/my-quickshell ipc call launcherEnv setMenu apps--mainmenu,apps
+Settings, qs -c /home/admin/.config/my-quickshell ipc call launcherEnv setMenu settings--mainmenu,settings
+System State, qs -c /home/admin/.config/my-quickshell ipc call launcherEnv setMenu state--mainmenu,power
+Capture, qs -c /home/admin/.config/my-quickshell ipc call launcherEnv setMenu capture--mainmenu,camera

@@ -1,0 +1,9 @@
+[Unit] 
+Description=Trigger Waybar when microphone source state changes 
+
+[Service] 
+ExecStart=/usr/bin/bash -c "\ pactl subscribe | \ grep --line-buffered 'source' | \ while read -r _; do \ pkill -SIGRTMIN+9 waybar; \ done \ "
+ # Optional but recommended: 
+ Restart=always RestartSec=1 
+ [Install] 
+ WantedBy=default.target

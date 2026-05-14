@@ -1,0 +1,6 @@
+[Unit]
+Description=Get Current Weather
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash /home/admin/.config/my-quickshell/scripts/weather-fetch.sh

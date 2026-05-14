@@ -1,0 +1,67 @@
+
+
+
+
+general.import = [ "~/.config/omarchy/current/theme/alacritty.toml" ]
+
+[env]
+TERM = "xterm-256color"
+
+[font]
+normal = { family = "IBM Plex Mono" }
+bold = { family = "IBM Plex Mono" }
+italic = { family = "IBM Plex Mono" }
+size = 11
+
+[window]
+padding.x = 14
+padding.y = 14
+
+
+[keyboard]
+bindings = [
+{ key = "Insert", mods = "Shift", action = "Paste" },
+{ key = "Insert", mods = "Control", action = "Copy" }
+]
+
+[terminal]
+osc52 = "CopyPaste"
+
+[colors]
+[colors.primary]
+    background= '#002b36'
+    foreground= '#93a1a1'
+dim_foreground = "#657b83"
+
+[colors.cursor]
+text = "#002b36"
+cursor = "#586e75"
+
+[colors.vi_mode_cursor]
+text = "#002b36"
+cursor = "#586e75"
+
+[colors.selection]
+text =  	"#eee8d5"
+background = "#586e75"
+
+[colors.normal]
+    black=   '#002b36'
+    red=     '#dc322f'
+    green=   '#859900'
+    yellow=  '#b58900'
+    blue=    '#268bd2'
+    magenta= '#6c71c4'
+    cyan=    '#2aa198'
+    white=   '#93a1a1'
+
+[colors.bright]
+    black=   '#657b83'
+    red=     '#dc322f'
+    green=   '#859900'
+    yellow=  '#b58900'
+    blue=    '#268bd2'
+    magenta= '#6c71c4'
+    cyan=    '#2aa198'
+    white=   '#fdf6e3'
+
