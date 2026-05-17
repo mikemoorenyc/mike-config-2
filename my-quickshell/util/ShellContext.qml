@@ -79,6 +79,16 @@ Singleton {
         openWindow = ""
         Quickshell.execDetached(command)
     }
+
+    function focusWindow(address) {
+
+        let script = 'hyprctl --batch "dispatch '+([
+            `hl.dsp.window.tag({tag='-minimized',window='address:0x${address}'})`,
+            `hl.dsp.focus({window='address:0x${address}'})`,
+            `hl.dsp.window.alter_zorder({mode='top',window='address:0x${address}'})`
+        ].join("; dispatch "))+'"'
+        Quickshell.execDetached(['sh','-c',script])
+    }
     
 
     

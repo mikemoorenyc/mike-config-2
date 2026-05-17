@@ -23,6 +23,10 @@ RowLayout {
         return list
     }
     property var allApps : DesktopEntries.applications.values
+    property string currentAppId: {
+        if(!Hyprland.activeToplevel || !Hyprland.activeToplevel.wayland) return ""
+        return Hyprland.activeToplevel.wayland.appId
+    }
     
 
     FileView {
@@ -68,7 +72,7 @@ RowLayout {
             id:appButton
             background:Rectangle{color:"transparent"}
             property bool isOpen: modelData.items.length > 0
-            property bool isActive : Hyprland.activeToplevel&& Hyprland.activeToplevel.wayland && Hyprland.activeToplevel.wayland.appId == modelData.id
+            property bool isActive :currentAppId == modelData.id
             implicitWidth:44
             implicitHeight:44
             Component.onCompleted: {
@@ -92,7 +96,7 @@ RowLayout {
 
                     if(app!== undefined) {
        
-                       Quickshell.execDetached([...['sh','-c',`uwsm-app -- ${app.command[0]}`]])
+                       app.execute()
                     } else {
                         console.log("couldn't find app")
                     }
@@ -101,18 +105,21 @@ RowLayout {
                 //IF ONLY ONE IS OPEN MINIMIZE TOGGLING
                 if(modelData.items.length ===1) {
                     ShellContext.openWindow=""
+                    
                     const app = modelData.items[0]
                     if(!app.address) return 
-                    if(isActive) {
+              
+                    if(currentAppId == modelData.id) {
                        Quickshell.execDetached(['sh','-c','qs -c /home/admin/.config/my-quickshell ipc call keybinds toggleMinimized true'])
-                       isActive = false 
+                      // isActive = false 
                        return 
                     }
                
                     const returnInFocusScript = `hyprctl --batch "dispatch tagwindow -minimized address:0x${app.address}; dispatch focuswindow address:0x${app.address};dispatch alterzorder top"`
                     //IF APP IS NOT CURRENT APP, BRING BACK INTO FOCUS NO MATTER WHAT
                     if(currentAppAddress !== app.address) {
-                        Quickshell.execDetached(['sh','-c',returnInFocusScript])
+                        console.log("maximize it")
+                        ShellContext.focusWindow(app.address)
                         return 
                     }
                     

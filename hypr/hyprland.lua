@@ -2,6 +2,7 @@ require("envs")
 require("autostart")
 require("bindings")
 require("looknfeel")
+require("windows")
 
 
 -- This is an example Hyprland Lua config file.
@@ -25,8 +26,12 @@ hl.monitor({
     output   = "",
     mode     = "preferred",
     position = "auto",
-    scale    = "auto",
+    scale    = "1",
 })
+
+---GLOBAL VARS
+global_bar_height = 32
+
 
 
 ---------------------
@@ -154,7 +159,7 @@ hl.config({
         kb_options = "",
         kb_rules   = "",
 
-        follow_mouse = 1,
+        follow_mouse = 2,
 
         sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
 

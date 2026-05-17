@@ -1,12 +1,12 @@
 hl.config({
     general = {
-        gaps_in  = 4,
+        gaps_in  = 2,
         gaps_out = 4,
 
         border_size = 1,
 
         col = {
-            active_border   = "rgb(2c2c2e)",
+            active_border   = "#424247",
             inactive_border = "rgb(1c1c1e)",
         },
 
@@ -82,19 +82,59 @@ hl.window_rule({
   maximize=false
  
 })
---HIDDEN WINDOW
-hl.window_rule({
-    name="HIDDEN WINDOW",
-    match= {
-        tag="hidden"
-    },
-    float=true, 
-    size={"0","0"},
-    no_focus=true,
-    no_initial_focus=true,
-    move={"0","0"},
-    opacity=0
+
+hl.config({
+    plugin = {
+        hyprbars = {
+            bar_height = 32,
+            enabled=true,
+            bar_part_of_window=true,
+            bar_precedence_over_border=true,
+            bar_color="#424247",
+            bar_text_font="Noto Sans",
+            bar_text_size=16,
+            ["col.text"]="rgb(f2f2f7)",
+            bar_padding=16,
+            bar_button_padding=12,
+            icon_on_hover=true,
+            inactive_button_color="rgb(2c2c2e)"
+        }
+    }
 })
+--- buttons 
+hl.plugin.hyprbars.add_button({
+    bg_color = "rgb(ff383c)",
+    fg_color = "rgb(f2f2f7)",
+    size=18,
+    icon="",
+    action = "hyprctl dispatch 'hl.dsp.window.close()'"
+})
+hl.plugin.hyprbars.add_button({
+    bg_color = "rgb(008932)",
+    fg_color = "rgb(f2f2f7)",
+    size=18,
+    icon="",
+    action = "qs -c /home/admin/.config/my-quickshell ipc call keybinds toggleMaximized"
+})
+hl.plugin.hyprbars.add_button({
+    bg_color = "#ffcc00",
+    fg_color = "rgb(f2f2f7)",
+    size=18,
+    icon="",
+    action = "qs -c /home/admin/.config/my-quickshell ipc call keybinds toggleMinimized true"
+})
+--"rgb(ffcc00)" 
+--STYLING FOR HEADER BAR
+hl.window_rule({
+    name="BAR INACTIVE",
+    match = {
+        focus = false 
+    },
+    ['hyprbars:bar_color'] = "rgb(1c1c1e)",
+    ["hyprbars:title_color"] = "rgb(636366)"
+})
+
+
 
 --
 --windowrule {

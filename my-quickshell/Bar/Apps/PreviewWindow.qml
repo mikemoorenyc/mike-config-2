@@ -40,8 +40,7 @@ Scope {
                 }
             }
             function openApp(address) {
-                const returnInFocusScript = `hyprctl --batch "dispatch tagwindow -minimized address:0x${address}; dispatch focuswindow address:0x${address};dispatch alterzorder top"`
-                Quickshell.execDetached(['sh','-c',returnInFocusScript])
+                ShellContext.focusWindow(address)
                 ShellContext.openWindow=""
             }
     

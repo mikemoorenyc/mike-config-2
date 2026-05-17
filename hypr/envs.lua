@@ -1,7 +1,7 @@
 
 hl.env("XCURSOR_SIZE",24)
 hl.env("HYPRCURSOR_SIZE",24)
-hl.env("GTK_THEME","Adwaita-Dark")
+hl.env("GTK_THEME","adw-gtk3-dark")
 hl.env("GTK_ICON_THEME","Tela-dark")
 hl.env("NVD_BACKEND","direct")
 hl.env("LIBVA_DRIVER_NAME","nvidia")

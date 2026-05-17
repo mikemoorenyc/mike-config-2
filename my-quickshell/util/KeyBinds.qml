@@ -35,11 +35,14 @@ Item{
                 const order = minimized?"top":"bottom"
                 const winAddr = `address:0x${minimizeToggleAddress}`
                 const script = `hyprctl --batch "dispatch `+[
-                    `tagwindow ${addRemove}minimized ${winAddr}`,
-                    `alterzorder ${order},${winAddr}`,
-                    `focuswindow ${winAddr}`
+                    `hl.dsp.window.tag({tag='${addRemove}minimized',window='${winAddr}'})`,
+                    `hl.dsp.focus({window='${winAddr}'})`,
+                    `hl.dsp.window.alter_zorder({mode='${order}',window='${winAddr}'})`
                 ].join("; dispatch ")+`"`
                 Quickshell.execDetached(['sh','-c',script])
+                if(!minimized) {
+                    focusLastClient.running = true 
+                }
             }
         }
     }
@@ -73,7 +76,7 @@ Item{
                 const last = clients.find(c => parseInt(c.focusHistoryID) === 1) 
              
                 if(clients==undefined) return 
-                Quickshell.execDetached(['sh','-c',`hyprctl dispatch focuswindow address:${last.address}`])
+                Quickshell.execDetached(['sh','-c',`hyprctl dispatch 'hl.dsp.focus({window="address:${last.address}"})'`])
     
                 
       
@@ -88,12 +91,14 @@ Item{
         stdout: StdioCollector {
             onStreamFinished: {
                 const clients = JSON.parse(this.text)
+                
                 const hypr = Hyprland.activeToplevel 
                 const data = clients.find(c => c.address.replace("0x","") == hypr.address)
          
+
                 //CHECK IF NOT MAXIMIZED
                 if(data.size[0]!== winArea.w||data.size[1]!== winArea.h||data.at[0] !== borderPadding||data.at[1]!==(borderPadding+barHeight)) {
-                
+                    console.log("sent")
                     //NOT MAXIMIZED, SAVE CURRENT STATE
                     clientList.set(hypr.address,{
                         maximized:false ,
@@ -104,20 +109,19 @@ Item{
                     })
                     //SET TO FULL SCREEEN
                     const script = 'hyprctl --batch "dispatch '+[
-                        `setfloating on`,
-                        `resizeactive exact ${winArea.w} ${winArea.h}`,
-                        `moveactive exact ${borderPadding} ${borderPadding+barHeight}`,
-                        `setprop address:0x${hypr.address} border_size 0`,
-                        `setprop address:0x${hypr.address} rounding 0`,
-                        `alterzorder top`,
+                        `hl.dsp.window.float({action='on'})`,
+                        `hl.dsp.window.resize({x=${winArea.w},y=${winArea.h}})`,
+                        `hl.dsp.window.move({x=${borderPadding},y=${borderPadding+barHeight}})`,
+                        `hl.dsp.window.set_prop({prop='rounding',value=0})`,
+                        `hl.dsp.window.set_prop({prop='border_size',value=0})`
+                     
                     ].join("; dispatch ")+'"'
-
-                
                    
+       
                     Quickshell.execDetached(["sh","-c",script])
                     return 
                 }
-                
+                console.log("resize to last value")
                 //RETURN TO NOT MAXIMIZED SIZE 
                 //DEFAULT SIZING / SMALL IN CENTER
                 let resize = {
@@ -132,12 +136,12 @@ Item{
                 }
                 const {left,width,top,height} = resize
                 let script = 'hyprctl --batch "dispatch '+([
-                    `setfloating on`,
-                    `resizeactive exact ${width} ${height}`,
-                    `moveactive exact ${left} ${top}`,
-                    `setprop address:0x${hypr.address} border_size ${borderSize}`,
-                    `setprop address:0x${hypr.address} rounding ${borderRadius}`,
-                    `alterzorder top`
+                    `hl.dsp.window.float({action='on'})`,
+                    `hl.dsp.window.resize({x=${width},y=${height}})`,
+                    `hl.dsp.window.move({x=${left},y=${top}})`,
+                    `hl.dsp.window.set_prop({prop='rounding',value=${borderRadius}})`,
+                    `hl.dsp.window.set_prop({prop='border_size',value=${borderSize}})`,
+                    `hl.dsp.window.alter_zorder({mode='top'})`
                 ].join("; dispatch "))+'"'
 
                 Quickshell.execDetached(["sh","-c",script ])
@@ -176,16 +180,17 @@ Item{
             }
            // allClients[nextWindow].level.wayland.activate()
             const addr = allClients[nextWindow].level.address
-            Quickshell.execDetached(['sh','-c',`hyprctl dispatch 'hl.dsp.window.tag({tag="-minimized",window="address:0x${addr}"})'`])
-            Quickshell.execDetached(['sh','-c',`hyprctl dispatch 'hl.dsp.focus({window="address:0x${addr}"})'`])
-            Quickshell.execDetached(['sh','-c',`hyprctl dispatch 'hl.dsp.window.alter_zorder({mode="top",window="address:0x${addr}"})'`])   
+            ShellContext.focusWindow(addr)
         }
         function toggleMaximized() {
             getWindows.running = true 
         }
         function toggleMinimized(t:string) {
+            console.log("clicked")
             const currentLevel = t=="true"?Hyprland.activeToplevel : Hyprland.toplevels.values.find(l=>l.address ==t)
+            
             if(!currentLevel) return 
+            console.log("mocing")
         
             minimizeToggleAddress = currentLevel.address
             minimizeToggler.running = true 
