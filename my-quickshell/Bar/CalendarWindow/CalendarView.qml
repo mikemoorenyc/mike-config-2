@@ -37,6 +37,7 @@ ColumnLayout {
    
         
         onLoaded: {
+
             updateCalItems(JSON.parse(this.text()))
    
         }
@@ -59,7 +60,7 @@ ColumnLayout {
     }
     Timer {
         id:grabItemsTimer
-        interval:3*1000
+        interval:2*1000
         running:false 
         onTriggered: {
            console.log("grab events")
@@ -118,11 +119,7 @@ ColumnLayout {
             }
         }
         MonthChanger{
-            visible: {
-                var n = new Date(); 
-               
-                return Calendar.month !== n.getMonth() || Calendar.year !== n.getFullYear()
-            }
+            visible:true
             iName:"chevron-up"
             delta: -1
         }
@@ -185,6 +182,10 @@ ColumnLayout {
                             const day = Qt.formatDateTime(modelData.date, "yyyy-MM-dd").split("-")
                             const events = calendarItems.filter(i => {
                                 const s = i.start 
+                                if(!s) {
+                                    
+                                    return false 
+                                }
                                 let sp ;
                                 if(s.date) {
                                      let startTime = parseInt(i.start.date.split("-").join(""))
@@ -257,13 +258,20 @@ ColumnLayout {
                                         return events.slice(0,3)
                                     }
                                 }
-                                Rectangle {
-                                    color:modelData.calendar.color
+                                Button {
+                                    
                                     Layout.fillWidth:true
                                     Layout.leftMargin:4
                                     Layout.rightMargin:4
-                                    height:18
-                                    radius:Theme.buttonRadius
+                                    implicitHeight:18
+                                    onClicked: {
+                            
+                                        Calendar.openItem = modelData
+                                    }
+                                    background: Rectangle {
+                                        radius:Theme.buttonRadius
+                                        color:btnHover.hovered?Qt.darker(modelData.calendar.color,1.15):modelData.calendar.color
+                                    }
                                     StyledText {
                                         color: ColorCheck.lightOrDark(modelData.calendar.color) == "light"?Theme.colorTextDark:Theme.colorFG
                                         text: modelData.title 
@@ -278,6 +286,8 @@ ColumnLayout {
                                         }
 
                                     }
+                                    HH{id:btnHover}
+                                    
                                 }
                             }
                             Rectangle {

@@ -40,6 +40,7 @@ BarButtonContainer{
     ShellContext.openWindow="WEATHER_WINDOW"
   }
   function updater(text):void {
+
     var data = JSON.parse(text);
 
     temp = Math.floor(data.current.temperature_2m)+"°"

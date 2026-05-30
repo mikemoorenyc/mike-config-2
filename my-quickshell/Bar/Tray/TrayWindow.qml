@@ -69,7 +69,7 @@ Scope {
 
       required property SystemTrayItem modelData
 
-      source: modelData ? modelData.icon : ""
+      source: modelData ? modelData.icon : "application-x-executable"
       implicitSize: 16
 
       QsMenuOpener {

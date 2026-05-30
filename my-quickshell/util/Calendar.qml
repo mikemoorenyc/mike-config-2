@@ -8,7 +8,7 @@ Singleton {
     readonly property real month: cal.date.getMonth()
     readonly property real year: cal.date.getFullYear()
 
-
+      property var openItem:null
 
 
     function setDate(d) {
@@ -24,6 +24,7 @@ Singleton {
 
    function reset() {
       setDate(new Date());
+      openItem=null
    }
    readonly property var layout: {
         const year = cal.year;

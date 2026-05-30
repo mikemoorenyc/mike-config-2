@@ -2,7 +2,7 @@ import qs.util
 import QtQuick.Layouts
 import QtQuick
 import Quickshell
-import Quickshell.Io
+import QtQuick.Controls
 
 Scope {
     LazyLoader {
@@ -37,8 +37,19 @@ Scope {
        width:564
     
     
-       CalendarView{visible:!detailOpen}
+       CalendarView{}
     }
+    Loader {
+        anchors.fill:parent
+        anchors.margins:2
+        sourceComponent:Calendar.openItem!==null ?calendarDetail:undefined
+    }
+    Component {
+        id:calendarDetail 
+        
+        EventDetail{}
+    }
+    
    
 }
 

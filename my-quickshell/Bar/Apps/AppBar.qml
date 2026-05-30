@@ -79,6 +79,7 @@ RowLayout {
                 ShellContext.iconRefs.set(modelData.id, appButton)
             }
             onClicked: {
+                ShellContext.openWindow=""
                 //NOT OPEN. Pinned APP
                 if(!isOpen) {
           
@@ -141,7 +142,11 @@ RowLayout {
                 radius:Theme.buttonRadius
                 border {
                     width:isActive?2:1
-                    color: isOpen ? Theme.colorBorder:"transparent"
+                    color: {
+                        if(isActive) return Theme.colorBlueBG
+                        if(isOpen) return Theme.colorBorder
+                        return "transparent"
+                    }
                 }
             }
             
@@ -160,7 +165,7 @@ RowLayout {
                 radius:Theme.buttonRadius
                 border {
                     width:isActive?2:1
-                    color:Theme.colorBorder
+                    color:isActive?Theme.colorBlueBG:Theme.colorBorder
                 }
             }
             Rectangle {

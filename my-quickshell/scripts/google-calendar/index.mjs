@@ -85,6 +85,20 @@ if (!auth) {
 }
   // Create a new Calendar API client.
   const calendar = google.calendar({version: 'v3', auth});
+  if(getArg("--recurringId") && getArg("--recurringCal")) {
+    try {
+      const recurringEvent = await calendar.events.get({
+        eventId:getArg("--recurringId"),
+        calendarId:getArg("--recurringCal")
+      })
+      console.log(JSON.stringify(recurringEvent.data))
+      return 
+    } catch {
+      console.log(JSON.stringify({error:"Not found"}))
+      return 
+    }
+
+  }
   const list = await calendar.calendarList.list({
 
   })
@@ -104,11 +118,12 @@ if (!auth) {
         calendarId: cal.id,
           timeMin: tzData(getArg("--start")),
           timeMax: tzData(getArg("--end")),
-          singleEvents: true,
+          singleEvents:true ,
           orderBy: 'startTime',
       }); 
       if(result.data.items) {
         for(const item of result.data.items) {
+        
           events.push({
             calendar :{
               calId: cal.id,
@@ -121,7 +136,9 @@ if (!auth) {
             end:item.end,
             id:item.id,
             iCalUID:item.iCalUID,
-            location:item.location
+            location:item.location,
+            recurringEventId:item.recurringEventId,
+            description:item.description
           })
         }
       }

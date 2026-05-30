@@ -98,10 +98,11 @@ Scope {
                                     id:headerButton
                                     background:Item{}
                                     height:40
+                                    
                                     anchors {
                                         left:parent.left
                                         top:parent.top
-                                        right:hovering?closeButton.left:parent.right
+                                        right:thumbHovered.hovered?closeButton.left:parent.right
                                     }
                                     Image {
                                         source: Quickshell.iconPath(modelData.wayland.appId,true)||Quickshell.iconPath("application-x-executable")
