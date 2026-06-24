@@ -2,7 +2,21 @@ import qs.util
 import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick
-
+StyledButtonContainer {
+    id:settingsButton
+    currentPanel:"QUICKSETTINGS_WINDOW"
+    implicitHeight:52
+   // implicitWidth:parent.implicitWidth/4
+    property string iconS
+    Layout.fillWidth:true
+    SVGIcon {
+        anchors.centerIn:parent 
+        size:24
+        iconName:iconS
+        iconColor:settingsButton.borderColor
+    }
+}
+/*
 ColumnLayout {
     id:settingsButton
     width:parent.implicitWidth/3
@@ -17,9 +31,9 @@ ColumnLayout {
     signal clicked 
     
 
-    readonly property string inBtnColor: buttonColor||Theme.colorShellHover
+    readonly property string inBtnColor: buttonColor||"transparent"
     readonly property string inBtnColorHover: buttonColorHover||Theme.colorShellHoverLight
-    readonly property string inBorderColor: borderColor || Theme.colorShellHoverLight
+    readonly property string inBorderColor: borderColor || Theme.colorBorder
     property string inIconColor: iconC||Theme.colorFG
     
 
@@ -28,13 +42,7 @@ ColumnLayout {
         Layout.fillWidth:true
         implicitHeight:52
         id:bigButton
-       /* CDIcon{
-            size:24
-            iconName:iconS
-            iconColor:iconC
-            anchors.centerIn:parent            
-        }
-        */
+     
         SVGIcon {
             anchors.centerIn:parent 
             size:24
@@ -44,9 +52,9 @@ ColumnLayout {
 
         background: Rectangle {
             radius:Theme.buttonRadius
-            color:bigButton.hovered?inBtnColorHover:inBtnColor 
+            color:inBtnColor
             border {
-                width:1
+                width:bigButton.hovered?2:1
                 color:inBorderColor
             }
         }
@@ -55,11 +63,14 @@ ColumnLayout {
         }
         hoverEnabled:true
         HH{}
+        TooltipHandler {
+            toolTipText:nText
+            toolTipAnchor:bigButton
+            currentToolTipPanel:"QUICKSETTINGS_WINDOW"
+        }
         
         
     }
-    SettingsText {
-        text:nText
 
-    }
 }
+*/

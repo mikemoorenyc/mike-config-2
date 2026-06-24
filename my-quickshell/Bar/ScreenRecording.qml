@@ -4,15 +4,14 @@ import qs.util
 import Quickshell.Io
 
 
-BarButton {
+BarButtonContainer {
     property bool isRecording: false 
     id:screenRecording
-    backgroundColor:Theme.colorRedBG
-    backgroundColorHover:Theme.colorRedBGHover
-    borderColor:Theme.colorRedBG
+    implicitWidth:Theme.widthButton
+    borderColor:Theme.colorRed
     
     visible: isRecording
-    
+    toolTipText:"Screen recording on"
     Process {
         id:checker
         running: false 
@@ -21,6 +20,7 @@ BarButton {
             onStreamFinished: {
                 console.log(`line read: ${this.text}`)
                 isRecording = this.text.trim() == "true"
+                ShellContext.screenRecording=isRecording
             }
         }
     }
@@ -31,6 +31,7 @@ BarButton {
     SVGIcon {
         iconName:"video"
         anchors.centerIn:parent
+        iconColor:Theme.colorRed
       
     }
     

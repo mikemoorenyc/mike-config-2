@@ -134,7 +134,7 @@ Item {
             
                 Layout.fillWidth:true
                 background: Rectangle{
-                    color:active?Theme.colorBlueBGHover:"transparent"
+                    color:active?Theme.colorFG:"transparent"
                 }
                 implicitHeight:48
                 Layout.leftMargin:2
@@ -146,7 +146,7 @@ Item {
                     anchors.fill:parent
                     SVGIcon{
                         iconName:modelData.icon||"chevron-right"
-                     
+                        iconColor:active?Theme.colorBG:Theme.colorFG
                         Layout.leftMargin:14
                         Layout.alignment:Qt.AlignVCenter
                     }
@@ -157,6 +157,7 @@ Item {
                         Layout.margins:14
                         Layout.fillWidth:true
                         font.pixelSize:16
+                        color:active?Theme.colorBG:Theme.colorFG
 
                     }
                 }

@@ -58,6 +58,8 @@ PanelWindow {
             color:Theme.colorBorder
             
         }
+        topLeftRadius:Theme.buttonRadius
+        topRightRadius:Theme.buttonRadius
         anchors.fill:parent
         color:Theme.colorShell
 

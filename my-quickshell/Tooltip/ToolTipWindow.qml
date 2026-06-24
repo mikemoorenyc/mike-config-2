@@ -82,7 +82,7 @@ PanelWindow {
             pTopPos = screen.height - reserveBottom
         }
         
-        panelX = pLeftPos - (( toolTipContainer.implicitWidth - (ShellContext.toolTipAnchor.implicitWidth|| ShellContext.toolTipAnchor.width))/2)
+        panelX = pLeftPos - (( toolTipContainer.implicitWidth - (ShellContext.toolTipAnchor.width||ShellContext.toolTipAnchor.implicitWidth))/2)
         panelY = pTopPos - (toolTipContainer.implicitHeight + 4)
      
         
@@ -92,7 +92,7 @@ PanelWindow {
         }
         //Check if going off right side
         if (panelX + toolTipContainer.implicitWidth > screen.width - 16) {
-            panelX = (pLeftPos - toolTipContainer.implicitWidth) + (ShellContext.toolTipAnchor.implicitWidth|| ShellContext.toolTipAnchor.width)
+            panelX = (pLeftPos - toolTipContainer.implicitWidth) + (ShellContext.toolTipAnchor.width||ShellContext.toolTipAnchor.implicitWidth)
             arrowAlign="right"
         }
         if(panelX < 0) {
@@ -161,7 +161,7 @@ PanelWindow {
         }
         border {
             width:1
-            color:Theme.colorBorder
+            color:Theme.colorBG
         }
         visible:panelX!==0 
         component Arrow: Rectangle {
@@ -171,7 +171,7 @@ PanelWindow {
             color:Theme.colorFG
             border {
                 width:1
-                color:Theme.colorBorder
+                color:Theme.colorBG
             }
             anchors.bottom:parent.bottom
             anchors.bottomMargin:-4
@@ -219,6 +219,7 @@ PanelWindow {
                 rightMargin:1
                 bottomMargin: 1
             }
+            radius:Theme.buttonRadius
 
         }
         StyledText {

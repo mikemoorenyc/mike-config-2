@@ -2,44 +2,32 @@ import qs.util
 import Quickshell
  import Quickshell.Io 
 SettingsButton {
-    iconS:Network.iconName
-    iconC: Network.vpn ? Theme.colorTextDark:""
-    backgroundFill:Network.vpn || !Network.connected
-    buttonColor: {
+    iconS:"vpn-connection"
+  
+  
+    property string fillColor: {
         if(Network.vpn) {
             return Theme.colorYellow
         }
-        if(!Network.connected) {
-            return Theme.colorRedBG
-        }
-        return ""
-    }
-    buttonColorHover: {
-        if(Network.vpn) {
-            return Theme.colorYellowBGHover
-        }
-        if(!Network.connected) {
-            return Theme.colorRedBGHover
-        }
-        return ""
-    }
-    borderColor: {
-        if(Network.vpn) {
-            return Theme.colorYellowBGHover
-        }
-        if(!Network.connected) {
-            return Theme.colorRedBG
-        }
-        return ""
-    }
-    nText : Network.ssid
-    Process {
-        id:openBlueTooth
-    }
-    onClicked: () => {
         
+        return Theme.colorBorder
+        
+    }
+
+
+
+    borderColor: fillColor
+    toolTipText : Network.vpn?"VPN connected":"VPN Disconnected"
+   
+    onClicked: () => {
+        let d = "connect"
+        if(Network.vpn) {
+            d = "disconnect"
+        }
+
+        Quickshell.execDetached(["sh", "-c", "nordvpn "+d])
         ShellContext.openWindow=""
         ShellContext.trayButton=null
-        Quickshell.execDetached(["sh", "-c", "exec setsid uwsm-app -- alacritty --title 'Wi-fi settings' --class org.mike.tui.bluetui -e impala"])
+        
     }
 }

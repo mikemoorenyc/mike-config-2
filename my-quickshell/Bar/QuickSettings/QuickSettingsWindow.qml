@@ -34,10 +34,10 @@ Scope {
         
          GridLayout {
             Layout.fillWidth:true
-            Layout.leftMargin:16
-            Layout.rightMargin:16
+            Layout.leftMargin:20
+            Layout.rightMargin:20
             Layout.topMargin:20
-            columns:3
+            columns:4
             uniformCellWidths:true
             rowSpacing:12
             columnSpacing:12
@@ -45,10 +45,34 @@ Scope {
            
              
             BluetoothButton{}
+            SettingsButton{
+                iconS: {
+                    if(!Network.connected) {
+                        return Network.iconName
+                    }
+                    return "wifi-"+Network.strength
+                }
+                toolTipText:"Wi-fi settings"
+               // nText:"Wi-fi settings"
+                property string fillColor: {
+                    if(!Network.connected) {
+                        return Theme.colorRed
+                    }
+                    return Theme.colorBorder
+                }
+                //iconC: fillColor
+                borderColor:fillColor
+                onClicked: {
+                    Quickshell.execDetached(["sh", "-c", "exec setsid uwsm-app -- alacritty --title 'Wi-fi settings' --class org.mike.tui.bluetui -e nmtui"])
+                    
+                    ShellContext.openWindow = ""
+                   
+                }
+            }
             NetworkButton{}
             SettingsButton{
                 iconS: "eyedropper"
-                nText:"Color picker"
+                toolTipText:"Color picker"
                 Timer {
                     id:waitToClose
                     onTriggered: {
@@ -67,7 +91,7 @@ Scope {
             }
              SettingsButton{
                 iconS: "camera"
-                nText: "Capture"
+                toolTipText: "Screen capture"
                 Timer {
                     id:waitToCap
                     onTriggered: {
@@ -77,26 +101,67 @@ Scope {
                     }
                 }
                 onClicked: {
-                    Quickshell.execDetached(["sh", "-c","qs -c /home/admin/.config/my-quickshell ipc call launcherEnv setMenu capture"])
+                    Quickshell.execDetached(["sh", "-c","mike-screenshot"])
                     ShellContext.openWindow=""
                     ShellContext.trayButton=null
                     waitToCap.running = true
                 }
             }
+            SettingsButton{
+                iconS: "video"
+                toolTipText: "Screen record"
+                borderColor:ShellContext.screenRecording?Theme.colorRed:Theme.colorBorder
+                Timer {
+                    id:waitToRecord
+                    onTriggered: {
+                        
+                        interval:0
+                        running:false
+                    }
+                }
+                onClicked: {
+                    Quickshell.execDetached(["sh", "-c","mike-screenrecord"])
+                    ShellContext.openWindow=""
+                    ShellContext.trayButton=null
+                    waitToRecord.running = true
+                }
+            }
 
             NightlightButton{}
             EnergySaverButton{}
+            SettingsButton {
+                iconS:"power"
+                toolTipText:"Shutdown options"
+                onClicked: {
+                    Quickshell.execDetached(['sh','-c','qs -c /home/admin/.config/my-quickshell ipc call launcherEnv setMenu state'])
+                    ShellContext.openWindow=""
+                }
+            }
+            SettingsButton {
+                iconS:"settings"
+                toolTipText:"System settings"
+                onClicked: {
+                    Quickshell.execDetached(['sh','-c','qs -c /home/admin/.config/my-quickshell ipc call launcherEnv setMenu settings'])
+                    ShellContext.openWindow=""
+                }
+            }
+            SettingsButton {
+                iconS:"monitoring"
+                toolTipText:"BTop"
+                onClicked: {
+                    Quickshell.execDetached(['sh','-c',`exec setsid uwsm-app -- alacritty --title 'System monitor' --class org.mike.tui.bluetui -e btop`])
+                    ShellContext.openWindow=""
+                }
+            }
+            
         }
         VolumeSlider{}
         Rectangle {
             height:20
         }
-        Rectangle {
-            height:1
-            width:parent.width
-            color:Theme.colorBorder
-        }
-        BottomTray{}
+
+        
+  
 
     }
 

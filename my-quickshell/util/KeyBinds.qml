@@ -9,7 +9,7 @@ Item{
     property var winArea
     property int barHeight:32
     property int borderPadding: 0;
-    property int borderRadius:2
+    property int borderRadius:4
     property int borderSize:1
     property var minimizeToggleAddress
     onWinLengthChanged: {

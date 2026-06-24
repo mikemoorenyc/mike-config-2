@@ -273,7 +273,9 @@ Item {
                     property string appId:modelData.id
                     
                     radius:2
-                    color:index ===appList.currentIndex?Theme.colorBlueBGHover:"transparent"
+                    property bool isActive: index ===appList.currentIndex
+                    property string textColor: isActive?Theme.colorBG:Theme.colorFG
+                    color:isActive?Theme.colorFG:"transparent"
                     
                     property bool isPinned: pinned.includes(modelData.id)
                     Image {
@@ -295,6 +297,7 @@ Item {
                         font.pixelSize:18
                         font.weight:600
                         elide:Text.ElideRight
+                        color:textColor
                         anchors {
                             topMargin:8
                             leftMargin:8
@@ -306,6 +309,7 @@ Item {
                     }
                     StyledText {
                         elide:Text.ElideRight
+                        color:textColor
                         anchors {
                             left:icon.right
                             bottom:parent.bottom
@@ -355,7 +359,7 @@ Item {
                             
                         }
                         SVGIcon {
-                        
+                        iconColor:textColor
                         iconName:isPinned?"pin--filled":"pin"
                         size:24
                     }

@@ -3,10 +3,11 @@ import QtQuick // for Text
 import QtQuick.Controls
 import qs.util
 import qs.Bar
-BarButton {
+BarButtonContainer {
     isActive: ShellContext.openWindow == "CALENDAR_WINDOW"
     id: calendarButton
     toolTipText: "Open the calendar"
+    implicitWidth:Theme.widthButton
     SVGIcon {
     anchors {
         centerIn:parent

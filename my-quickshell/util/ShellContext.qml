@@ -12,6 +12,7 @@ Singleton {
     property int trayButtonW
     property var trayContentRef
     property string openWindow: ""
+    property bool screenRecording:false
 
     //AllPanelRefs / TOOLTIP
     property var panelRefs : new Map()

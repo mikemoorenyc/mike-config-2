@@ -30,7 +30,7 @@ BarButtonContainer{
   }
   isActive: ShellContext.openWindow == "WEATHER_WINDOW"
   
-  click: () => {
+  onClicked: () => {
     if(ShellContext.openWindow == "WEATHER_WINDOW") {
       ShellContext.trayButton=null
       ShellContext.openWindow=""

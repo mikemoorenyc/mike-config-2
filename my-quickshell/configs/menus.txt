@@ -11,7 +11,8 @@ Screen record, mike-screenrecord,video
 title: System state
 slug:state
 Shutdown,systemctl poweroff,power
-Reboot, systemctl reboot, restart
+Reboot, systemctl reboot,restart
+Sleep, systemctl suspend,weather-clear-night
 
 title:Main Menu
 slug:mainmenu

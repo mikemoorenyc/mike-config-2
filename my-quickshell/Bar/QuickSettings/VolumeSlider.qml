@@ -18,41 +18,22 @@ ColumnLayout {
 
     RowLayout {
     Layout.fillWidth:true
-    component SoundControl: Button{
+    component SoundControl: StyledButtonContainer{
         implicitHeight:28
         implicitWidth:28
         property string i
-    
-        property string toolTipText
-        property string tt:toolTipText
+        currentPanel:"QUICKSETTINGS_WINDOW"
+        
         id:soundButton
-        background:Rectangle {
-            color:soundButton.hovered?Theme.colorShellHover:"transparent"
-            border.width:1
-            border.color:Theme.colorBorder
-            radius:Theme.buttonRadius
 
-        }
-       
-        hoverEnabled:true
-    
-        
-        
-      
-        
-            SVGIcon{
-               
-                iconName:i
-                anchors {
-                   centerIn:parent
-                }
+        SVGIcon{
+            
+            iconName:i
+            anchors {
+                centerIn:parent
             }
-        HH{}
-        TooltipHandler {
-            toolTipText:tt
-            toolTipAnchor:soundButton
-            currentToolTipPanel:"QUICKSETTINGS_WINDOW"
         }
+    
     }
 
   
@@ -82,11 +63,15 @@ ColumnLayout {
             hoverEnabled:true
             background:Rectangle {
             
-                implicitHeight:4
-                height:4
+                implicitHeight:6
+                height:6
                 y: slider.topPadding + slider.availableHeight / 2 - height / 2
                 radius:Theme.buttonRadius
-                color:Theme.colorShellHover
+                color:"transparent"
+                border {
+                    width: 1
+                    color:Theme.colorBorder
+                }
                 Rectangle {
                     width: slider.visualPosition * parent.width
                     height: parent.height

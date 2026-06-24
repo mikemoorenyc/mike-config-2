@@ -71,7 +71,7 @@ Scope {
             radius:Theme.buttonRadius
             border {
                 width:2
-                color:Theme.colorBorder
+                color:Theme.colorBG
             }
             SVGIcon {
                 size:32
@@ -104,7 +104,11 @@ Scope {
                 }
             }
             Rectangle {
-                color:Theme.colorLightBG
+                color:"transparent"
+                border {
+                    width: 1;
+                    color:Theme.colorBG
+                }
                 implicitHeight:8
                 radius:Theme.buttonRadius
                 anchors {

@@ -3,22 +3,22 @@ import QtQuick.Controls
 import qs.util
 
 
-BarButton {
+BarButtonContainer {
     id:launcherButton
     toolTipText:"Main menu"
     backgroundColor:Theme.colorGreyBG
-    backgroundColorHover:Theme.colorGreyBGHover
-    borderColor:Theme.colorGreyBG
-    borderColorHover:Theme.colorGreyBGHover
+    implicitWidth:Theme.widthButton
     SVGIcon {
         anchors.centerIn:parent
         iconName:"apps"
+        iconColor:Theme.colorBG
   
     }
     onClicked: {
         ShellContext.openWindow = "LAUNCHER_MENU"
         ShellContext.launcherMenuSlug = "mainmenu"
     }
+    
 
 
 }

@@ -2,36 +2,20 @@ import QtQuick.Layouts
 import QtQuick // for Text
 import QtQuick.Controls
 import qs.util
+import Quickshell
 
    
 
     
     RowLayout {
 
-
-         function timeString():string {
-            const d = new Date();
-            return Qt.formatDateTime(d.toString(),"hh:mmAP")
-         }
-         function dateString():string {
-        
-            const d = new Date();
-            return Qt.formatDateTime(d.toString(),"MM/dd/yy")
-         }
-         Timer {
-			running: true
-			repeat: true
-			interval: 1000 * 60
-
-			onTriggered: {
-                date = dateString()
-                time=timeString()
-            }
-	    }
+        SystemClock {
+            id: clock
+            precision: SystemClock.Minutes
+        }
 
          
-         property string time: timeString()
-         property string date: dateString()
+  
       
         layoutDirection: Qt.RightToLeft
         spacing:theme.marginButton
@@ -45,7 +29,7 @@ import qs.util
             Layout.alignment: Qt.AlignRight
              StyledText {
                 
-                text:time
+                text:Qt.formatDateTime(clock.date,"hh:mmAP")
                 font.pixelSize:13       
       
                 lineHeight:.5
@@ -67,7 +51,7 @@ import qs.util
              
            
           
-                text:date
+                text:Qt.formatDateTime(clock.date,"MM/dd/yy")
                 Layout.alignment: Qt.AlignRight
                  anchors {
                     bottom:parent.bottom

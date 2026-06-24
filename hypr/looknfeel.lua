@@ -6,8 +6,8 @@ hl.config({
         border_size = 1,
 
         col = {
-            active_border   = "#424247",
-            inactive_border = "rgb(1c1c1e)",
+            active_border   = "#c7c7cc",
+            inactive_border = "#1c1c1e",
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -20,7 +20,7 @@ hl.config({
     },
 
     decoration = {
-        rounding= 2,
+        rounding= 4,
         
 
         -- Change transparency of focused and unfocused windows
@@ -89,11 +89,11 @@ hl.config({
             bar_height = 32,
             enabled=true,
             bar_part_of_window=true,
-            bar_precedence_over_border=true,
-            bar_color="#424247",
+            bar_precedence_over_border=false,
+            bar_color="#c7c7cc",
             bar_text_font="Noto Sans",
             bar_text_size=16,
-            ["col.text"]="rgb(f2f2f7)",
+            ["col.text"]="#1c1c1e",
             bar_padding=16,
             bar_button_padding=12,
             icon_on_hover=true,
@@ -104,23 +104,23 @@ hl.config({
 --- buttons 
 hl.plugin.hyprbars.add_button({
     bg_color = "rgb(ff383c)",
-    fg_color = "rgb(f2f2f7)",
+    fg_color = "#ffffff",
     size=18,
-    icon="",
+    icon="󰖭",
     action = "hyprctl dispatch 'hl.dsp.window.close()'"
 })
 hl.plugin.hyprbars.add_button({
     bg_color = "rgb(008932)",
     fg_color = "rgb(f2f2f7)",
     size=18,
-    icon="",
+    icon="󰖯",
     action = "qs -c /home/admin/.config/my-quickshell ipc call keybinds toggleMaximized"
 })
 hl.plugin.hyprbars.add_button({
-    bg_color = "#ffcc00",
-    fg_color = "rgb(f2f2f7)",
+    bg_color = "#fedf43",
+    fg_color = "#1c1c1e",
     size=18,
-    icon="",
+    icon="󰖰",
     action = "qs -c /home/admin/.config/my-quickshell ipc call keybinds toggleMinimized true"
 })
 --"rgb(ffcc00)" 

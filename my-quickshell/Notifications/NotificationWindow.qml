@@ -34,7 +34,11 @@ PanelWindow {
         implicitWidth:parent.width
         spacing:10
         Repeater {
-            model:notificationServer.trackedNotifications.values
+            model:ScriptModel {
+                values:{
+                    return  [...notificationServer.trackedNotifications.values].reverse()
+                }
+            }
             
             NotificationContainer {
                 required property var modelData

@@ -230,10 +230,10 @@ ColumnLayout {
                             width:18
                             height:18
                             radius:30
-                            color:modelData.isToday?Theme.colorBlueBG:"transparent"
+                            color:modelData.isToday?Theme.colorFG:"transparent"
                             StyledText {
                                 color: {
-                                    if(modelData.isToday) return "white"
+                                    if(modelData.isToday) return Theme.colorBG
                                     if(modelData.isOtherMonth) return Theme.colorFGDim
                                     return Theme.colorFG
                                 }

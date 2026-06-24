@@ -88,3 +88,11 @@ hl.on("window.open", function(w)
 
     
 end)
+--SET TO FLOAT ON MOVE TO DIFFERENT WORKSPACE
+hl.on("window.move_to_workspace", function(w)
+    hl.dispatch(hl.dsp.window.float({action=true}))
+    
+ 
+
+    
+end)

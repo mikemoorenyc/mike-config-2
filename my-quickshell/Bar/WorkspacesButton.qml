@@ -20,7 +20,7 @@ BarButtonContainer {
             text:Hyprland.focusedWorkspace?Hyprland.focusedWorkspace.id:""
         }
     }
-    click: () => {
+    onClicked: () => {
         Quickshell.execDetached(['sh','-c',`hyprctl dispatch 'hl.dsp.focus({workspace = "e+1"})'`])
     }
 }

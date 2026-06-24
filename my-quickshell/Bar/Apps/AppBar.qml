@@ -141,9 +141,9 @@ RowLayout {
                 color:(buttonHoverer.hovered)?Theme.colorShell:"transparent"
                 radius:Theme.buttonRadius
                 border {
-                    width:isActive?2:1
+                    width:isActive||appButton.hovered ?2:1
                     color: {
-                        if(isActive) return Theme.colorBlueBG
+                        if(isActive) return Theme.colorBorder
                         if(isOpen) return Theme.colorBorder
                         return "transparent"
                     }
@@ -165,7 +165,7 @@ RowLayout {
                 radius:Theme.buttonRadius
                 border {
                     width:isActive?2:1
-                    color:isActive?Theme.colorBlueBG:Theme.colorBorder
+                    color:Theme.colorBorder
                 }
             }
             Rectangle {

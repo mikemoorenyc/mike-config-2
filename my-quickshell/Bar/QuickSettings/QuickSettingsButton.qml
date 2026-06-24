@@ -9,7 +9,7 @@ import qs.Bar
 BarButtonContainer {
     toolTipText:"Open quick tools"
     id:quickSettingsButton
-    click: () => {
+    onClicked: () => {
         //ShellContext.openWindow = "LAUNCHER_MENU"
         //ShellContext.launcherMenuSlug="bluetooth"
         //return 

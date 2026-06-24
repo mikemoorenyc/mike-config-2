@@ -267,7 +267,7 @@ Item {
    
                     
                     radius:2
-                    color:index ===appList.currentIndex?Theme.colorBlueBGHover:"transparent"
+                    color:index ===appList.currentIndex?Theme.colorFG:"transparent"
                     Text{
                         id:icon
                         text:modelData.icon
@@ -281,7 +281,7 @@ Item {
                     StyledText {
                         text:modelData.name
                         font.pixelSize:16
-         
+                        color:index ===appList.currentIndex?Theme.colorBG:Theme.colorFG
                         elide:Text.ElideRight
                         anchors {
                  

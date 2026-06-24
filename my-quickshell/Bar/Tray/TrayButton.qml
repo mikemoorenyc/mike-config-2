@@ -6,11 +6,11 @@ import Quickshell.Io
 import Quickshell
 
 
-BarButton {
+BarButtonContainer {
     property string chevronIcon: ShellContext.openWindow == "SYSTEM_TRAY"?"chevron-down":"chevron-up"
     id:systemTrayButton
     isActive: ShellContext.openWindow == "SYSTEM_TRAY"
-  
+    implicitWidth:Theme.widthButton
     onClicked: () => {
         if(ShellContext.openWindow == "SYSTEM_TRAY") {
             ShellContext.openWindow = ""
@@ -25,7 +25,7 @@ BarButton {
         
     }
     toolTipText: "System tray"
-    panel:"BAR_WINDOW"
+
     onXChanged: {
      
         if(isActive) {

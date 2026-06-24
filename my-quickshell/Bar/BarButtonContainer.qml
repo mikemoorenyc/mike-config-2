@@ -4,22 +4,22 @@ import qs.util
 import QtQuick.Layouts
 
 
-Button {
+StyledButtonContainer {
     readonly property var theme: Theme 
     implicitWidth:container.implicitWidth + (theme.marginButton * 2)
-    implicitHeight:48
+    currentPanel:"BAR_WINDOW"
+ 
     hoverEnabled:true
     property var click
     property bool isActive:false
     property string toolTipText
     id:barContainerButton
-    background: Rectangle {
-        color:"transparent"
-    }
+    borderWidth:isActive?2:1
+
     onClicked: ()=> {
         ShellContext.toolTipText=""
         ShellContext.toolTipState="idle"
-        click(); 
+       // click(); 
     }
     HH{
         onHoveredChanged: {
@@ -43,32 +43,44 @@ Button {
     }
    
     
-    Rectangle {
-        anchors{
-            fill:parent
-            topMargin:isActive?0:theme.marginButton
-            bottomMargin:theme.marginButton
-        }
-        color:(barContainerButton.hovered || isActive)?theme.colorShell:"transparent"
-        border {
-            width:isActive?2:1
-            color:theme.colorBorder
-            
-        }
-        radius:theme.buttonRadius
-    }
+    
     Rectangle {
         id:overflowSpacer
-        color:theme.colorShell
-        implicitHeight:2
+        color:Theme.colorShell
+        implicitHeight:16
         visible:isActive
         anchors {
             top:parent.top
             left:parent.left
             right:parent.right
-            leftMargin:2
-            rightMargin:2
+            leftMargin:0
+            rightMargin:0
+            topMargin:-10
         }
+    }
+    Rectangle {
+        id:leftBorder
+        visible:isActive
+        anchors{
+            top:parent.top
+            left:parent.left
+            topMargin:-10
+        }
+        color:Theme.colorBorder
+        implicitWidth:2
+        implicitHeight:16
+    }
+    Rectangle {
+        id:rightBorder
+        visible:isActive
+        anchors{
+            top:parent.top
+            right:parent.right
+            topMargin:-10
+        }
+        color:Theme.colorBorder
+        implicitWidth:2
+        implicitHeight:16
     }
 
  

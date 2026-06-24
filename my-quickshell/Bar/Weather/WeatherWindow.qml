@@ -71,7 +71,7 @@ Scope {
                     Rectangle {
                         width:weatherContent.width
                         height:110
-                        color:Theme.colorBG
+                        color:"transparent"
                         Rectangle {
                             color:Theme.colorBorder
                             height:1

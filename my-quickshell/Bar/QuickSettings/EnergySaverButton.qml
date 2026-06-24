@@ -6,17 +6,20 @@ SettingsButton {
     property bool on: PowerProfiles.profile===0
 
     iconS:"energy-saver"
-    buttonColor:on?Theme.colorGreenBG:""
-    buttonColorHover:on?Theme.colorGreenBGHover:""
-    borderColor:on?Theme.colorGreenBGHover:""
+    //buttonColor:on?Theme.colorGreenBG:""
+    //buttonColorHover:on?Theme.colorGreenBGHover:""
+    borderColor:on?Theme.colorGreen:Theme.colorBorder
 
-    nText : `Powersaver ${on ? "on":"off"}`
+
+    toolTipText : `Powersaver ${on ? "on":"off"}`
     
     onClicked: () => {
         if(on) {
             PowerProfiles.profile = PowerProfile.Balanced
+            Quickshell.execDetached(['sh','-c',"notify-send 'Powersaver off'"])
         } else {
             PowerProfiles.profile = PowerProfile.PowerSaver
+            Quickshell.execDetached(['sh','-c',"notify-send 'Powersaver on'"])
         }
         
         

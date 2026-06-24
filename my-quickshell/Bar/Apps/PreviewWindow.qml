@@ -79,12 +79,12 @@ Scope {
                         Rectangle {
                             anchors.fill:parent
                             border {
-                                width:1
+                                width:thumbHovered.hovered?2:1
                                
                                 color:Theme.colorBorder
                             }
                              radius:Theme.buttonRadius
-                            color:thumbHovered.hovered?Theme.colorShellHover:Theme.colorShell
+                            color:Theme.colorShell
                         }
                         ColumnLayout {
                             id:previewContainer

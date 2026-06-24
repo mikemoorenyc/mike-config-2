@@ -3,11 +3,10 @@ import Quickshell
 import Quickshell.Io 
 SettingsButton {
     iconS:"bluetooth"
-    buttonColor:Bluetooth.isConnected?Theme.colorBlueBG:""
-    buttonColorHover:Bluetooth.isConnected?Theme.colorBlueBGHover:""
-    borderColor: Bluetooth.isConnected?Theme.colorBlueBG:""
-    backgroundFill:Bluetooth.isConnected
-    nText : {
+
+    borderColor: Bluetooth.isConnected?Theme.colorBlue:Theme.colorBorder
+    
+    toolTipText : {
         if(!Bluetooth.isConnected) return "Bluetooth"
         let onlineDevices = []
         

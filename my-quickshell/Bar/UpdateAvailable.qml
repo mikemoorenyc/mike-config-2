@@ -31,7 +31,22 @@ RowLayout {
         } 
         }
     }
-
+    StyledButtonContainer {
+        id:updateButton
+        borderColor:Theme.colorYellow
+        toolTipText:"Updates are available"
+        currentPanel: "BAR_WINDOW"
+        SVGIcon {
+            anchors.centerIn:parent
+            iconName:"renew"
+            iconColor: Theme.colorYellow
+        }
+        onClicked: {
+            Quickshell.execDetached(["sh", "-c", "exec alacritty --title 'Install updates' --class org.mike.tui.updater -e sudo pacman -Syu"])
+            ShellContext.openWindow =""
+        }
+    }
+    /*
     BarButton {
         id:updateButton
         toolTipText:"Updates are available"
@@ -49,4 +64,5 @@ RowLayout {
             ShellContext.openWindow =""
         }
     }
+    */
 }

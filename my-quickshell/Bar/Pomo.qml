@@ -44,8 +44,8 @@ RowLayout {
     }
     Component {
         id:startButton
-        BarButton {
-            
+        BarButtonContainer {
+            implicitWidth:Theme.widthButton
             onClicked: () => {
                 notifier.exec(['notify-send',"Get to work"])
                 pomoOn = true
@@ -60,7 +60,7 @@ RowLayout {
                 size:20
             }
             toolTipText: "Start the pomodoro"
-            panel:"BAR_WINDOW"
+            currentPanel:"BAR_WINDOW"
         
         }
     }
